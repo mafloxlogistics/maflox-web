@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAFLOX Logistics — Un respaldo en cada recorrido</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8861A;
+    --gold-light: #E5A020;
+    --gold-pale: #F5C84A;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --white: #FFFFFF;
+    --gray: #AAAAAA;
+    --gray-light: #DDDDDD;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,134,26,0.2);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo .horseshoe { font-size: 26px; }
+
+  .nav-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: lowercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 9px 22px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    color: var(--black) !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-pale) !important; color: var(--black) !important; }
+
+  /* ── SECTIONS COMMON ── */
+  section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh;
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    background: var(--black);
+    position: relative;
+  }
+
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(200,134,26,0.04) 0px, rgba(200,134,26,0.04) 1px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg, rgba(200,134,26,0.04) 0px, rgba(200,134,26,0.04) 1px, transparent 1px, transparent 80px);
+  }
+
+  .hero-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(ellipse at 80% 40%, rgba(200,134,26,0.08) 0%, transparent 65%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-left { }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,134,26,0.12);
+    border: 1px solid rgba(200,134,26,0.3);
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    animation: fadeInUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    animation: fadeInUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 60px);
+    color: var(--gold);
+    letter-spacing: 6px;
+    text-transform: lowercase;
+    margin-bottom: 36px;
+    animation: fadeInUp 0.8s 0.2s ease both;
+  }
+
+  .hero-slogan {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--gray);
+    letter-spacing: 0.5px;
+    border-left: 3px solid var(--gold);
+    padding-left: 18px;
+    margin-bottom: 48px;
+    animation: fadeInUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    animation: fadeInUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-pale); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInRight 1s 0.3s ease both;
+  }
+
+  .hero-emblem {
+    position: relative;
+    width: 320px;
+    height: 320px;
+  }
+
+  .emblem-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(200,134,26,0.15);
+    animation: rotate 20s linear infinite;
+  }
+
+  .emblem-ring-2 {
+    inset: 20px;
+    border-color: rgba(200,134,26,0.25);
+    animation: rotate 15s linear infinite reverse;
+  }
+
+  .emblem-ring-3 {
+    inset: 40px;
+    border-color: rgba(200,134,26,0.35);
+    border-style: dashed;
+    animation: rotate 10s linear infinite;
+  }
+
+  .emblem-center {
+    position: absolute;
+    inset: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(200,134,26,0.08);
+    border-radius: 50%;
+    border: 1px solid rgba(200,134,26,0.3);
+  }
+
+  .emblem-icon { font-size: 70px; line-height: 1; }
+  .emblem-years {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .emblem-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .hero-email {
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: fadeInUp 0.8s 0.5s ease both;
+  }
+
+  .hero-email a { color: var(--gold); text-decoration: none; }
+  .hero-email a:hover { text-decoration: underline; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .section-title .accent { color: var(--gold); }
+
+  .section-rule {
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    margin: 18px auto 0;
+    border-radius: 2px;
+  }
+
+  .section-subtitle {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--gray);
+    margin-top: 16px;
+  }
+
+  /* ── QUIENES SOMOS ── */
+  #quienes {
+    padding: 130px 0;
+    background: var(--white);
+    color: var(--black);
+  }
+
+  #quienes .section-title { color: var(--black); }
+  #quienes .section-subtitle { color: #555; }
+  #quienes .section-tag { }
+
+  .quienes-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 70px;
+  }
+
+  .years-block {
+    text-align: center;
+    padding: 50px 40px;
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .years-block::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 4px;
+    background: var(--gold);
+  }
+
+  .years-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 120px;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .years-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .quienes-text p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #222;
+    margin-bottom: 20px;
+  }
+
+  .quienes-text p strong { color: var(--black); font-weight: 700; }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #E0E0E0;
+  }
+
+  .pillar {
+    background: var(--white);
+    padding: 36px 30px;
+    position: relative;
+  }
+
+  .pillar-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: var(--gold);
+    background: rgba(200,134,26,0.06);
+  }
+
+  .pillar h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+
+  .pillar p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .pillar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 30px;
+    width: 40px; height: 3px;
+    background: var(--gold);
+  }
+
+  /* ── PROPUESTA ── */
+  #propuesta {
+    padding: 130px 0;
+    background: var(--black);
+  }
+
+  .propuesta-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .propuesta-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 6vw, 84px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+  }
+
+  .propuesta-headline .highlight {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    padding: 4px 16px;
+    margin-top: 8px;
+    border-radius: 4px;
+  }
+
+  .propuesta-desc {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-top: 28px;
+  }
+
+  .attrs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .attr-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: padding-left 0.3s;
+  }
+
+  .attr-item:hover { padding-left: 12px; }
+  .attr-item:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+
+  .attr-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .attr-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+
+  /* ── SEGURIDAD ── */
+  #seguridad {
+    padding: 130px 0;
+    background: var(--dark2);
+  }
+
+  .security-intro {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .security-tagline {
+    font-size: 20px;
+    color: var(--gray);
+    font-weight: 300;
+    max-width: 640px;
+    margin: 16px auto 0;
+    line-height: 1.6;
+  }
+
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(200,134,26,0.15);
+    margin-bottom: 2px;
+  }
+
+  .security-grid-row2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(200,134,26,0.15);
+  }
+
+  .sec-card {
+    background: var(--black);
+    padding: 42px 34px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .sec-card:hover { background: #0F0F0F; }
+
+  .sec-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .sec-card:hover::before { opacity: 1; }
+
+  .sec-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 60px;
+    color: rgba(200,134,26,0.1);
+    line-height: 1;
+    position: absolute;
+    top: 16px; right: 20px;
+    user-select: none;
+  }
+
+  .sec-icon { font-size: 32px; margin-bottom: 16px; }
+
+  .sec-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .sec-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .sec-card.featured {
+    background: var(--gold);
+    grid-column: span 1;
+  }
+
+  .sec-card.featured h3, .sec-card.featured p, .sec-card.featured .sec-num { color: var(--black); }
+  .sec-card.featured .sec-num { color: rgba(0,0,0,0.1); }
+  .sec-card.featured:hover { background: var(--gold-light); }
+  .sec-card.featured::before { background: var(--black); }
+
+  /* ── COBERTURA ── */
+  #cobertura {
+    padding: 130px 0;
+    background: var(--white);
+    color: var(--black);
+  }
+
+  #cobertura .section-title { color: var(--black); }
+  #cobertura .section-subtitle { color: #555; }
+
+  .cobertura-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .map-svg-wrap {
+    position: relative;
+  }
+
+  .map-placeholder {
+    background: #F5F0E8;
+    border-radius: 4px;
+    padding: 60px 40px;
+    text-align: center;
+    border: 2px dashed rgba(200,134,26,0.3);
+  }
+
+  .map-mexico {
+    font-size: 100px;
+    line-height: 1;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .map-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cities-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  .city-tag {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .city-tag.main { background: var(--gold); color: var(--black); }
+
+  .coverage-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cov-card {
+    padding: 32px 28px;
+    border-bottom: 1px solid #E5E5E5;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .cov-card:first-child { border-top: 1px solid #E5E5E5; }
+
+  .cov-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .cov-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .cov-card p { font-size: 15px; color: #555; line-height: 1.5; }
+
+  /* ── SERVICIOS ── */
+  #servicios {
+    padding: 130px 0;
+    background: var(--black);
+  }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(200,134,26,0.2);
+  }
+
+  .serv-card {
+    background: var(--dark);
+    padding: 50px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .serv-card:hover { background: #131313; }
+
+  .serv-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 80px;
+    color: rgba(200,134,26,0.08);
+    line-height: 1;
+    position: absolute;
+    top: 20px; right: 24px;
+    user-select: none;
+    transition: color 0.3s;
+  }
+
+  .serv-card:hover .serv-number { color: rgba(200,134,26,0.13); }
+
+  .serv-num-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 22px;
+  }
+
+  .serv-icon { font-size: 28px; margin-bottom: 8px; }
+
+  .serv-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .serv-card p { font-size: 15px; color: var(--gray); line-height: 1.6; }
+
+  .serv-card::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 28px;
+    transition: width 0.3s;
+  }
+
+  .serv-card:hover::after { width: 70px; }
+
+  /* ── POR QUE ── */
+  #porque {
+    padding: 130px 0;
+    background: var(--dark2);
+  }
+
+  .porque-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .porque-left h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(46px, 5.5vw, 78px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+  }
+
+  .porque-left h2 .accent { color: var(--gold); }
+
+  .porque-left .subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+  }
+
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .bullet-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16px;
+    color: var(--gray-light);
+  }
+
+  .bullet-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .bullet-list li strong { color: var(--white); font-weight: 600; }
+
+  .porque-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .reason-card {
+    padding: 30px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: padding-left 0.3s;
+  }
+
+  .reason-card:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+  .reason-card:hover { padding-left: 10px; }
+
+  .reason-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: rgba(200,134,26,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    color: var(--gold);
+    position: relative;
+  }
+
+  .reason-icon::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,134,26,0.2);
+  }
+
+  .reason-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .reason-card p { font-size: 14px; color: var(--gray); line-height: 1.5; }
+
+  /* ── CONTACTO ── */
+  #contacto {
+    padding: 130px 0;
+    background: var(--black);
+    position: relative;
+  }
+
+  .contacto-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(200,134,26,0.07) 0%, transparent 60%);
+  }
+
+  .contacto-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .contacto-left h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(46px, 5.5vw, 80px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+
+  .contacto-left p {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    border: 1px solid rgba(200,134,26,0.2);
+    border-radius: 3px;
+    text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .contact-item:hover {
+    border-color: var(--gold);
+    background: rgba(200,134,26,0.06);
+  }
+
+  .contact-item-icon {
+    font-size: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .contact-item-text {
+    font-size: 16px;
+    color: var(--white);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .contact-item-label {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .contacto-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    padding: 14px 18px;
+    font-size: 15px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: vertical;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--gold); background: rgba(200,134,26,0.04); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-submit {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .form-submit:hover { background: var(--gold-pale); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(200,134,26,0.15);
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--gold); font-weight: 400; font-size: 14px; letter-spacing: 4px; text-transform: lowercase; display: block; }
+
+  .footer-copy { font-size: 12px; color: #444; letter-spacing: 1px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── WHATSAPP FLOTANTE ── */
+  .wa-float {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 999;
+    width: 62px;
+    height: 62px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: waPulse 2.5s infinite;
+    text-decoration: none;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.12);
+    box-shadow: 0 6px 30px rgba(37,211,102,0.65);
+    animation: none;
+  }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 4px 36px rgba(37,211,102,0.75), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+
+  .wa-tooltip {
+    position: fixed;
+    bottom: 42px;
+    right: 104px;
+    z-index: 998;
+    background: #1a1a1a;
+    border: 1px solid rgba(37,211,102,0.3);
+    color: var(--white);
+    font-size: 13px;
+    font-family: 'Barlow', sans-serif;
+    padding: 10px 16px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .wa-float:hover ~ .wa-tooltip { opacity: 1; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 110px;
+    right: 32px;
+    z-index: 9999;
+    background: #111;
+    border-left: 3px solid #25D366;
+    color: var(--white);
+    font-size: 14px;
+    font-family: 'Barlow', sans-serif;
+    padding: 14px 20px;
+    border-radius: 4px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s, transform 0.35s;
+    pointer-events: none;
+    max-width: 270px;
+    line-height: 1.5;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .hero-right { display: none; }
+    .quienes-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .propuesta-inner { grid-template-columns: 1fr; }
+    .security-grid, .security-grid-row2 { grid-template-columns: 1fr; }
+    .cobertura-grid { grid-template-columns: 1fr; }
+    .servicios-grid { grid-template-columns: 1fr; }
+    .porque-inner { grid-template-columns: 1fr; }
+    .contacto-inner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="horseshoe">🧲</span>
+    <div class="nav-logo-text">
+      MAFLOX
+      <span>logistics</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#quienes">Nosotros</a></li>
+    <li><a href="#seguridad">Seguridad</a></li>
+    <li><a href="#cobertura">Cobertura</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#porque">¿Por qué?</a></li>
+    <li><a href="#contacto" class="nav-cta">Cotizar</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-accent"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">Empresa Mexicana de Logística</div>
+        <h1 class="hero-title">MAFLOX</h1>
+        <div class="hero-title-sub">logistics</div>
+        <p class="hero-slogan">Un respaldo en cada recorrido</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-primary">Cotizar ahora →</a>
+          <a href="#quienes" class="btn-outline">Conocer más</a>
+        </div>
+        <div class="hero-email">
+          ✉️ <a href="/cdn-cgi/l/email-protection#ddbeb2b3a9bcbea9b29db0bcbbb1b2a5b1b2bab4aea9b4beaef3beb2b0"><span class="__cf_email__" data-cfemail="2f4c40415b4e4c5b406f424e49434057434048465c5b464c5c014c4042">[email&#160;protected]</span></a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-emblem">
+          <div class="emblem-ring"></div>
+          <div class="emblem-ring emblem-ring-2"></div>
+          <div class="emblem-ring emblem-ring-3"></div>
+          <div class="emblem-center">
+            <span class="emblem-icon">🧲</span>
+            <div class="emblem-years">6</div>
+            <div class="emblem-label">años de exp.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIENES SOMOS ── -->
+<section id="quienes">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Quiénes somos</span>
+      <h2 class="section-title" style="color:var(--black)">Logística local, <span class="accent">segura</span> y puntual</h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="quienes-grid reveal">
+      <div class="years-block">
+        <div class="years-number">6</div>
+        <div class="years-text">años de<br>experiencia</div>
+      </div>
+      <div class="quienes-text">
+        <p>Somos una <strong>empresa mexicana de logística</strong> especializada en soluciones de transporte <strong>confiables y eficientes.</strong></p>
+        <p>Trabajamos con <strong>procesos definidos</strong> y <strong>atención personalizada</strong> para garantizar la satisfacción de nuestros clientes.</p>
+      </div>
+    </div>
+    <div class="pillars-grid reveal">
+      <div class="pillar">
+        <div class="pillar-icon">🛡️</div>
+        <h3>Seguridad</h3>
+        <p>Cuidamos tu carga con coordinación y control durante el servicio.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">⚡</div>
+        <h3>Eficiencia</h3>
+        <p>Rutas y tiempos optimizados para entregas puntuales y claras.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">⭐</div>
+        <h3>Calidad</h3>
+        <p>Ejecución consistente con atención cercana y solución de incidencias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROPUESTA DE VALOR ── -->
+<section id="propuesta">
+  <div class="container">
+    <div class="propuesta-inner">
+      <div class="reveal">
+        <p class="section-tag">Propuesta de valor</p>
+        <h2 class="propuesta-headline">
+          Transporte<br>confiable y eficiente<br>en <span class="highlight">cada recorrido</span>
+        </h2>
+        <p class="propuesta-desc">Nos enfocamos en ofrecer un servicio de transporte confiable y eficiente, asegurando que cada recorrido se realice con procesos claros, puntualidad y atención a las necesidades de nuestros clientes.</p>
+      </div>
+      <div class="attrs-list reveal">
+        <div class="attr-item">
+          <div class="attr-icon">✅</div>
+          <span class="attr-name">Procesos</span>
+        </div>
+        <div class="attr-item">
+          <div class="attr-icon">🕐</div>
+          <span class="attr-name">Puntualidad</span>
+        </div>
+        <div class="attr-item">
+          <div class="attr-icon">🎧</div>
+          <span class="attr-name">Atención</span>
+        </div>
+        <div class="attr-item">
+          <div class="attr-icon">🔍</div>
+          <span class="attr-name">Transparencia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SEGURIDAD ── -->
+<section id="seguridad">
+  <div class="container">
+    <div class="security-intro reveal">
+      <span class="section-tag">Seguridad</span>
+      <h2 class="section-title">Garantiza la <span class="accent">seguridad</span><br>de cada viaje</h2>
+      <span class="section-rule"></span>
+      <p class="security-tagline">Transparencia total en cobro y pago: facturación clara y cierre por viaje con evidencias (POD).</p>
+    </div>
+    <div class="security-grid reveal">
+      <div class="sec-card">
+        <div class="sec-num">01</div>
+        <div class="sec-icon">📡</div>
+        <h3>GPS y cuentas espejo</h3>
+        <p>Rastreo satelital en tiempo real de cada unidad en ruta.</p>
+      </div>
+      <div class="sec-card">
+        <div class="sec-num">02</div>
+        <div class="sec-icon">🚛</div>
+        <h3>Unidades aseguradas</h3>
+        <p>Flota con cobertura de seguro completa para proteger tu mercancía.</p>
+      </div>
+      <div class="sec-card featured">
+        <div class="sec-num">03</div>
+        <div class="sec-icon">👥</div>
+        <h3>Equipos coordinando en tiempo real</h3>
+        <p>Personal operativo conectado durante cada recorrido.</p>
+      </div>
+    </div>
+    <div class="security-grid-row2 reveal">
+      <div class="sec-card">
+        <div class="sec-num">04</div>
+        <div class="sec-icon">🕰️</div>
+        <h3>Monitoreo 24/7</h3>
+        <p>Supervisión continua durante todo el servicio, sin interrupciones.</p>
+      </div>
+      <div class="sec-card">
+        <div class="sec-num">05</div>
+        <div class="sec-icon">🎯</div>
+        <h3>Atención personalizada en cada viaje</h3>
+        <p>Un asesor dedicado para seguimiento y atención inmediata.</p>
+      </div>
+      <div class="sec-card">
+        <div class="sec-num">06</div>
+        <div class="sec-icon">📋</div>
+        <h3>Transparencia total (POD)</h3>
+        <p>Facturación clara y cierre de viaje con evidencias documentadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portal-digital" style="padding: 100px 0; background: var(--dark2);">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 50px;">
+      <span style="color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 13px; font-weight: 700;">Herramienta Exclusiva</span>
+      <h2 style="font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 900; text-transform: uppercase;">Portal de <span style="color: var(--gold);">Evidencias POD</span></h2>
+      <div style="width: 50px; height: 3px; background: var(--gold); margin: 20px auto;"></div>
+    </div>
+
+    <div style="border: 2px solid var(--gold); border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 25px 50px rgba(0,0,0,0.5);">
+      <iframe 
+        src="TU_URL_DE_STREAMLIT_AQUI?embed=true" 
+        width="100%" 
+        height="800px" 
+        style="border: none;">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ── COBERTURA ── -->
+<section id="cobertura">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Dónde operamos</span>
+      <h2 class="section-title" style="color:var(--black)">Cobertura <span class="accent">nacional</span></h2>
+      <span class="section-rule"></span>
+      <p class="section-subtitle" style="color:#555">Rutas dentro de todo México — Especialidad local en CDMX</p>
+    </div>
+    <div class="cobertura-grid">
+      <div class="map-svg-wrap reveal">
+        <div class="map-placeholder">
+          <span class="map-mexico">🇲🇽</span>
+          <div class="map-label">República Mexicana</div>
+          <p style="font-size:13px;color:#888;margin-top:8px;margin-bottom:20px">Cobertura en rutas nacionales con especialidad en Zona Centro</p>
+          <div class="cities-tags">
+            <span class="city-tag main">📍 CDMX</span>
+            <span class="city-tag">Ixtapaluca</span>
+            <span class="city-tag">Toluca</span>
+            <span class="city-tag">Chalco</span>
+            <span class="city-tag">Querétaro</span>
+          </div>
+        </div>
+      </div>
+      <div class="coverage-cards reveal">
+        <div class="cov-card">
+          <div class="cov-icon">🌎</div>
+          <div>
+            <h3>Cobertura nacional</h3>
+            <p>Movimientos en rutas dentro de todo México. Llevamos tu carga a cualquier destino del país.</p>
+          </div>
+        </div>
+        <div class="cov-card">
+          <div class="cov-icon">📍</div>
+          <div>
+            <h3>Especialidad local</h3>
+            <p>CDMX y Zona Metropolitana del Valle de México: Ixtapaluca, Toluca, Chalco y Querétaro.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICIOS ── -->
+<section id="servicios">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Lo que ofrecemos</span>
+      <h2 class="section-title">Servicios <span class="accent">disponibles</span></h2>
+      <span class="section-rule"></span>
+      <p class="section-subtitle">Soluciones flexibles para cada tipo de envío</p>
+    </div>
+    <div class="servicios-grid reveal">
+      <div class="serv-card">
+        <div class="serv-number">01</div>
+        <div class="serv-num-badge">1</div>
+        <div class="serv-icon">📦</div>
+        <h3>Carga general</h3>
+        <p>Movemos mercancía paletizada, en tarimas o emplayada, con rutas diseñadas para optimizar tiempos y costos.</p>
+      </div>
+      <div class="serv-card">
+        <div class="serv-number">02</div>
+        <div class="serv-num-badge">2</div>
+        <div class="serv-icon">🚚</div>
+        <h3>FTL / Carga completa</h3>
+        <p>Unidades dedicadas exclusivamente a tu envío. Ideal para volúmenes altos o mercancía sensible.</p>
+      </div>
+      <div class="serv-card">
+        <div class="serv-number">03</div>
+        <div class="serv-num-badge">3</div>
+        <div class="serv-icon">📅</div>
+        <h3>Rutas recurrentes</h3>
+        <p>Diseñamos rutas fijas para surtir sucursales, puntos de venta o viajes de forma periódica, con programación establecida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── POR QUÉ MAFLOX ── -->
+<section id="porque">
+  <div class="container">
+    <div class="porque-inner">
+      <div class="reveal">
+        <span class="section-tag">Diferenciadores</span>
+        <h2 class="porque-left" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(46px,5.5vw,78px);line-height:.92;text-transform:uppercase;letter-spacing:-2px;margin-bottom:24px">
+          ¿Por qué<br><span style="color:var(--gold)">MAFLOX?</span>
+        </h2>
+        <p class="subtitle" style="font-size:18px;font-weight:600;color:var(--white);margin-bottom:24px">Cumplimiento, control y comunicación</p>
+        <ul class="bullet-list">
+          <li><span class="bullet-dot"></span><span><strong>SLA</strong> en tiempo y forma</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Seguimiento</strong> y gestión de incidencias</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Rutas</strong> optimizadas</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Atención</strong> personalizada</span></li>
+        </ul>
+      </div>
+      <div class="porque-right reveal">
+        <div class="reason-card">
+          <div class="reason-icon">🎯</div>
+          <div>
+            <h3>Confiabilidad</h3>
+            <p>SLA operativo y gestión de incidencias con respuesta oportuna en cada servicio.</p>
+          </div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon">👁️</div>
+          <div>
+            <h3>Trazabilidad</h3>
+            <p>Visibilidad del servicio y actualizaciones oportunas durante todo el recorrido.</p>
+          </div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon">⚡</div>
+          <div>
+            <h3>Eficiencia</h3>
+            <p>Rutas optimizadas y reducción de improductividad para maximizar el valor de cada viaje.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACTO ── -->
+<section id="contacto">
+  <div class="contacto-bg"></div>
+  <div class="container">
+    <div class="contacto-inner">
+      <div class="reveal">
+        <span class="section-tag">Contáctanos</span>
+        <h2 class="contacto-left" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(46px,5.5vw,78px);line-height:.92;text-transform:uppercase;letter-spacing:-2px;margin-bottom:20px">
+          Cotiza tu<br><span style="color:var(--gold)">siguiente</span><br>carga
+        </h2>
+        <p style="font-size:16px;color:var(--gray);line-height:1.6;margin-bottom:36px">Uno de nuestros asesores se pondrá en contacto contigo a la brevedad.</p>
+        <div class="contact-items">
+          <a href="tel:5624738646" class="contact-item">
+            <span class="contact-item-icon">📞</span>
+            <div>
+              <div class="contact-item-label">Teléfono 1</div>
+              <div class="contact-item-text">56 2473 8646</div>
+            </div>
+          </a>
+          <a href="tel:5528618672" class="contact-item">
+            <span class="contact-item-icon">📞</span>
+            <div>
+              <div class="contact-item-label">Teléfono 2</div>
+              <div class="contact-item-text">55 2861 8672</div>
+            </div>
+          </a>
+          <a href="/cdn-cgi/l/email-protection#ed8e8283998c8e9982ad808c8b81829581828a849e99848e9ec38e8280" class="contact-item">
+            <span class="contact-item-icon">✉️</span>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-text"><span class="__cf_email__" data-cfemail="43202c2d372220372c032e22252f2c3b2f2c242a30372a20306d202c2e">[email&#160;protected]</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contacto-right reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="campo-nombre">Nombre *</label>
+            <input id="campo-nombre" type="text" placeholder="Tu nombre completo">
+          </div>
+          <div class="form-group">
+            <label for="campo-empresa">Empresa</label>
+            <input id="campo-empresa" type="text" placeholder="Nombre de tu empresa">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="campo-telefono">Teléfono / WhatsApp *</label>
+          <input id="campo-telefono" type="tel" placeholder="55 0000 0000">
+        </div>
+        <div class="form-group">
+          <label for="campo-email">Correo electrónico</label>
+          <input id="campo-email" type="email" placeholder="correo@empresa.com">
+        </div>
+        <div class="form-group">
+          <label for="campo-desc">Descripción del servicio *</label>
+          <textarea id="campo-desc" rows="4" placeholder="Cuéntanos sobre tu carga, origen, destino y frecuencia..."></textarea>
+        </div>
+        <button class="form-submit" onclick="enviarWhatsApp()">📲 Enviar cotización por WhatsApp →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHATSAPP FLOTANTE ── -->
+<a href="https://wa.me/5624738646" target="_blank" class="wa-float" title="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    MAFLOX
+    <span>logistics</span>
+  </div>
+  <div class="footer-copy">© 2025 MAFLOX Logistics · Un respaldo en cada recorrido</div>
+  <div style="font-size:12px;color:#444">contacto@mafloxlogistics.com</div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add("visible"), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // ── NAV ACTIVE ──
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav-links a");
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute("id"); });
+    navLinks.forEach(a => { a.style.color = a.getAttribute("href") === "#" + current ? "var(--gold)" : ""; });
+  });
+
+  // ── WHATSAPP COTIZACIÓN ──
+  function enviarWhatsApp() {
+    const nombre   = document.getElementById("campo-nombre").value.trim();
+    const empresa  = document.getElementById("campo-empresa").value.trim();
+    const telefono = document.getElementById("campo-telefono").value.trim();
+    const email    = document.getElementById("campo-email").value.trim();
+    const desc     = document.getElementById("campo-desc").value.trim();
+
+    if (!nombre || !telefono || !desc) {
+      mostrarToast("⚠️ Por favor completa: Nombre, Teléfono y descripción del servicio.");
+      return;
+    }
+
+    const mensaje =
+`🚛 *NUEVA COTIZACIÓN — MAFLOX Logistics*
+
+👤 *Nombre:* ${nombre}
+🏢 *Empresa:* ${empresa || "No especificada"}
+📞 *Teléfono:* ${telefono}
+📧 *Email:* ${email || "No especificado"}
+
+📦 *Servicio solicitado:*
+${desc}
+
+_Enviado desde mafloxlogistics.com_`;
+
+    const numero = "5624738646";
+    window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje), "_blank");
+    mostrarToast("✅ ¡Abriendo WhatsApp! Tu mensaje ya está listo para enviar.");
+  }
+
+  // ── TOAST ──
+  function mostrarToast(msg) {
+    let t = document.getElementById("toast-global");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "toast-global";
+      t.className = "toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 4200);
+  }
+</script>
+</body>
+</html>
